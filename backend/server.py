@@ -222,7 +222,7 @@ async def award_points_and_badges(user_id: str, incident_type: IncidentType, sev
 @api_router.post("/auth/register")
 async def register_user(user_data: UserCreate):
     # Check if user exists
-    existing_user = await db.users.find_one({"email": user_data.email})
+    existing_user = await db.users.find_one({"email": user_data.email}, {"_id": 0})
     if existing_user:
         raise HTTPException(status_code=400, detail="User already exists")
     
