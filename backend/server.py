@@ -287,7 +287,7 @@ async def get_user_profile(current_user_id: str = Depends(get_current_user)):
     
     # Get user's recent incidents
     recent_incidents = await db.incidents.find(
-        {"user_id": current_user_id}
+        {"user_id": current_user_id}, {"_id": 0}
     ).sort("reported_at", -1).limit(5).to_list(5)
     
     return {
