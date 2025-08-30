@@ -548,7 +548,7 @@ async def verify_incident(
     current_user_id: str = Depends(get_current_user)
 ):
     # Check if user is authority
-    user = await db.users.find_one({"id": current_user_id})
+    user = await db.users.find_one({"id": current_user_id}, {"_id": 0})
     if user["role"] not in ["authority", "admin"]:
         raise HTTPException(status_code=403, detail="Insufficient permissions")
     
