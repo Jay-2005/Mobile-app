@@ -383,7 +383,7 @@ async def get_incidents(
     if type:
         query["type"] = type
     
-    incidents = await db.incidents.find(query).sort("reported_at", -1).skip(skip).limit(limit).to_list(limit)
+    incidents = await db.incidents.find(query, {"_id": 0}).sort("reported_at", -1).skip(skip).limit(limit).to_list(limit)
     total = await db.incidents.count_documents(query)
     
     # Get user information for each incident
