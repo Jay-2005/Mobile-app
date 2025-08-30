@@ -353,7 +353,7 @@ async def upload_incident_image(
     current_user_id: str = Depends(get_current_user)
 ):
     # Find incident
-    incident = await db.incidents.find_one({"id": incident_id, "user_id": current_user_id})
+    incident = await db.incidents.find_one({"id": incident_id, "user_id": current_user_id}, {"_id": 0})
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
     
