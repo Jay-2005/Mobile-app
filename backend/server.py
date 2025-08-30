@@ -429,7 +429,7 @@ async def get_leaderboard(period: str = "all"):
     elif period == "monthly":
         date_filter = {"last_active": {"$gte": datetime.utcnow() - timedelta(days=30)}}
     
-    users = await db.users.find(date_filter).sort("points", -1).limit(50).to_list(50)
+    users = await db.users.find(date_filter, {"_id": 0}).sort("points", -1).limit(50).to_list(50)
     
     leaderboard = []
     for i, user in enumerate(users):
