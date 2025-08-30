@@ -459,7 +459,7 @@ async def get_available_badges():
 # Statistics Routes
 @api_router.get("/stats/dashboard")
 async def get_dashboard_stats(current_user_id: str = Depends(get_current_user)):
-    user = await db.users.find_one({"id": current_user_id})
+    user = await db.users.find_one({"id": current_user_id}, {"_id": 0})
     
     # Personal stats
     user_stats = {
