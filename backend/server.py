@@ -174,7 +174,7 @@ async def award_points_and_badges(user_id: str, incident_type: IncidentType, sev
         points += 10
     
     # Update user points and stats
-    user = await db.users.find_one({"id": user_id})
+    user = await db.users.find_one({"id": user_id}, {"_id": 0})
     if user:
         new_points = user["points"] + points
         new_reports = user["reports_count"] + 1
