@@ -476,7 +476,7 @@ async def get_dashboard_stats(current_user_id: str = Depends(get_current_user)):
     verified_incidents = await db.incidents.count_documents({"status": "verified"})
     
     # Recent activity
-    recent_incidents = await db.incidents.find().sort("reported_at", -1).limit(5).to_list(5)
+    recent_incidents = await db.incidents.find({}, {"_id": 0}).sort("reported_at", -1).limit(5).to_list(5)
     
     global_stats = {
         "total_users": total_users,
