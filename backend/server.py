@@ -400,7 +400,7 @@ async def get_incidents(
 
 @api_router.get("/incidents/map")
 async def get_incidents_for_map():
-    incidents = await db.incidents.find({}).to_list(1000)
+    incidents = await db.incidents.find({}, {"_id": 0}).to_list(1000)
     
     map_data = []
     for incident in incidents:
