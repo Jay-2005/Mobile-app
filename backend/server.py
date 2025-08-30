@@ -388,7 +388,7 @@ async def get_incidents(
     
     # Get user information for each incident
     for incident in incidents:
-        user = await db.users.find_one({"id": incident["user_id"]})
+        user = await db.users.find_one({"id": incident["user_id"]}, {"_id": 0})
         incident["reporter"] = user["username"] if user else "Unknown"
     
     return {
